@@ -1,0 +1,91 @@
+.msfc-wrap {
+	max-width: 1200px;
+}
+
+.msfc-mode-options {
+	display: grid;
+	gap: 8px;
+}
+
+.msfc-picker {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 28px;
+	margin-top: 24px;
+}
+
+.msfc-media-list {
+	display: grid;
+	grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+	gap: 12px;
+	min-height: 130px;
+	margin-top: 12px;
+	padding: 12px;
+	border: 1px solid #c3c4c7;
+	background: #fff;
+}
+
+.msfc-selected-list.is-empty::before {
+	content: attr(data-empty-label);
+	color: #646970;
+}
+
+.msfc-media-card {
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	padding: 8px;
+	border: 1px solid #dcdcde;
+	background: #f6f7f7;
+}
+
+.msfc-media-card.is-selected {
+	cursor: move;
+	border-color: #2271b1;
+}
+
+.msfc-media-card.is-dragging {
+	opacity: 0.45;
+}
+
+.msfc-media-preview {
+	display: grid;
+	place-items: center;
+	aspect-ratio: 1;
+	overflow: hidden;
+	background: #dcdcde;
+}
+
+.msfc-media-preview img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.msfc-media-preview .dashicons {
+	width: auto;
+	height: auto;
+	font-size: 42px;
+}
+
+.msfc-media-meta {
+	display: grid;
+	gap: 4px;
+	min-width: 0;
+}
+
+.msfc-media-meta strong {
+	min-height: 2.6em;
+	overflow: hidden;
+}
+
+.msfc-media-meta code {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+@media (max-width: 782px) {
+	.msfc-picker {
+		grid-template-columns: 1fr;
+	}
+}
