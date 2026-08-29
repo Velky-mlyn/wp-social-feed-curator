@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Mlýn Social Feed Curator
  * Description:       Adds optional manual selection and ordering to Social Feed Gallery feeds.
- * Version:           1.0.1
+ * Version:           1.1.0
  * Requires at least: 6.0
  * Requires PHP:      7.4
  * Requires Plugins:  insta-gallery
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'MSFC_VERSION', '1.0.1' );
+define( 'MSFC_VERSION', '1.1.0' );
 define( 'MSFC_FILE', __FILE__ );
 define( 'MSFC_DIR', plugin_dir_path( __FILE__ ) );
 

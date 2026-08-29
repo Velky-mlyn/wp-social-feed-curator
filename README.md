@@ -12,6 +12,13 @@ A small companion plugin for Social Feed Gallery 5.x. It leaves Instagram authen
 
 The integration applies only to the chosen Instagram account and only to the first page of its user-media feed. Pagination is disabled for that curated response.
 
+## Block editor
+
+The **Mlýn social feed** block wraps the configured Social Feed Gallery feed
+in a native dynamic block. Its output remains server-rendered by Social Feed
+Gallery, so authentication, caching, and frontend behavior stay with the
+provider plugin.
+
 ## Programmatic customization
 
 Override stored settings:

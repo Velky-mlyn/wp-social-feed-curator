@@ -29,6 +29,7 @@ final class Plugin {
 	}
 
 	private function __construct() {
+		add_action( 'init', array( $this, 'register_block' ) );
 		add_action( 'admin_menu', array( $this, 'register_admin_page' ), 30 );
 		add_action( 'admin_enqueue_scripts', array( $this, 'enqueue_admin_assets' ) );
 		add_action( 'admin_post_msfc_save_settings', array( $this, 'save_settings' ) );
@@ -39,6 +40,56 @@ final class Plugin {
 			add_filter( 'rest_request_before_callbacks', array( $this, 'prepare_media_request' ), 10, 3 );
 			add_filter( 'rest_post_dispatch', array( $this, 'curate_media_response' ), 10, 3 );
 		}
+	}
+
+	/** Register a native wrapper block for Social Feed Gallery. */
+	public function register_block(): void {
+		$script_path = MSFC_DIR . 'assets/block-editor.js';
+		wp_register_script(
+			'msfc-social-feed-block-editor',
+			plugins_url( 'assets/block-editor.js', MSFC_FILE ),
+			array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-i18n' ),
+			file_exists( $script_path ) ? filemtime( $script_path ) : MSFC_VERSION,
+			true
+		);
+
+		register_block_type(
+			'mlyn/social-feed',
+			array(
+				'api_version'     => 2,
+				'title'           => __( 'Mlýn social feed', 'mlyn-social-feed-curator' ),
+				'description'     => __( 'Displays a curated Social Feed Gallery feed.', 'mlyn-social-feed-curator' ),
+				'category'        => 'widgets',
+				'icon'            => 'instagram',
+				'editor_script'   => 'msfc-social-feed-block-editor',
+				'render_callback' => array( $this, 'render_block' ),
+				'attributes'      => array(
+					'feedId' => array(
+						'type'    => 'number',
+						'default' => 0,
+					),
+				),
+				'supports'        => array(
+					'align'           => false,
+					'customClassName' => false,
+					'html'            => false,
+					'reusable'        => false,
+				),
+			)
+		);
+	}
+
+	/** Render the Social Feed Gallery shortcode behind the block. */
+	public function render_block( array $attributes ): string {
+		if ( ! shortcode_exists( 'insta-gallery' ) ) {
+			return current_user_can( 'edit_posts' )
+				? '<p class="homepage-integration-notice">' . esc_html__( 'Social Feed Gallery is unavailable.', 'mlyn-social-feed-curator' ) . '</p>'
+				: '';
+		}
+
+		$feed_id = isset( $attributes['feedId'] ) ? absint( $attributes['feedId'] ) : 0;
+		$html    = do_shortcode( sprintf( '[insta-gallery id="%d"]', $feed_id ) );
+		return '<div ' . get_block_wrapper_attributes() . '>' . $html . '</div>';
 	}
 
 	public function is_compatible(): bool {
